@@ -1,443 +1,205 @@
-EX:NO:05:Develop a program to create a simple calculator using android studio.
-Aim:
-To create and design an android application for a simple calculator using android studio.
+# Ex.No:5 Develop a program to create a simple calculator using android studio.
+## AIM:
+To Develop a program to create a simple calculator using android studio.
 
-EQUIPMENTS REQUIRED:
-Android Studio(Latest Version)
+## EQUIPMENTS REQUIRED:
+Android Studio(Min. required Artic Fox)
 
-ALGORITHM:
-Step 1: Open Android Stdio and then click on File -> New -> New project.
+## ALGORITHM:
+1. Initialize Project: Create a new Android Studio project using the Empty Views Activity template.
 
-Step 2: Then type the Application name as smsintent and click Next.
+2. Design Layout: Finish activity_main.xml ensuring unique IDs for your two inputs, result display, and four operator buttons.
 
-Step 3: Then select the Minimum SDK as shown below and click Next.
+3. Link UI Elements: In MainActivity.java, use findViewById() to connect all XML elements to corresponding Java variables.
 
-Step 4: Then select the Empty Activity and click Next. Finally click Finish.
+4. Create Logic Method: Define a single Java function (e.g., calculateAndDisplay) that takes the required operator as input.
 
-Step 5: Design layout in activity_main.xml.
+5. Attach Listeners: Set up OnClickListener for all four buttons, each calling the logic method with its specific operator character.
 
-Step 6:Display details give in MainActivity file.
+6. Perform Calculation: Inside the logic method, convert inputs to numbers and use a switch statement to execute the correct math (and check for divide-by-zero).
 
-Step 7: Save and run the application.
+7.Display Output: Update the tvResult TextView with the final answer or show an appropriate error message using Toast.
 
-PROGRAM:
-Program to create and design an android application simple calculator using Intent.
-
-Developed by: Akhilesh Niyanthran D
-Registration Number : 212225220006
-activity_main.xml
-'''
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/white"
-    android:orientation="vertical"
-    android:padding="16dp"
-    tools:context=".MainActivity">
-
-    <!-- Input Field -->
-
-    <!-- Result Display -->
-
-    <!-- Buttons Grid -->
-
-    <EditText
-        android:id="@+id/editText2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@color/black"
-        android:gravity="center"
-        android:hint="Enter Value"
-        android:inputType="text"
-        android:padding="10dp"
-        android:textColor="@color/black"
-        android:textSize="24sp"
-        android:translationY="250dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/resultText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="Result"
-        android:textColor="@color/black"
-        android:textSize="22sp"
-        android:translationY="260dp"
-        app:layout_constraintTop_toBottomOf="@+id/editText2"
-        tools:layout_editor_absoluteX="47dp" />
-
-    <GridLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:alignmentMode="alignMargins"
-        android:columnCount="4"
-        android:rowCount="5"
-        android:rowOrderPreserved="false"
-        android:translationY="280dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/resultText"
-        app:layout_constraintVertical_bias="0.13">
-
-        <!-- Row 1 -->
-        <Button
-            android:id="@+id/num7"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="7"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/num8"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="8"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/num9"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="9"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/div"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="/"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <!-- Row 2 -->
-        <Button
-            android:id="@+id/num4"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="4"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/num5"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="5"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/num6"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="6"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/mul"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="×"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <!-- Row 3 -->
-        <Button
-            android:id="@+id/num1"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="1"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/num2"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="2"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/num3"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="3"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/sub"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="−"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <!-- Row 4 -->
-        <Button
-            android:id="@+id/num0"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="0"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/dot"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="."
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/submit"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="="
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/add"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_margin="4dp"
-            android:backgroundTint="#E8F5E9"
-            android:text="+"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-        <!-- Row 5 (Clear button) -->
-        <Button
-            android:id="@+id/clear_text"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_columnSpan="4"
-            android:layout_marginTop="8dp"
-            android:backgroundTint="#2962FF"
-            android:padding="10dp"
-            android:text="C"
-            android:textColor="@color/white"
-            android:textSize="22sp" />
-
-    </GridLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
-'''
-#MainActivity.java
-
+## PROGRAM:
+```txt
+Program to print the text create your own content providers to get contacts details.
+Developed by: AKHILESH NIYANTHRAN D
+Registeration Number : 212225220006
+```
+### MainActivity.java
+```java
 package com.example.calculator;
-
-import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
-import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    EditText editText;
-    TextView resultText;
-
-    Button add, sub, mul, div, equal, clear, dot;
-
-    Button[] nums = new Button[10];
-
+    EditText etNum1, etNum2;
+    TextView tvResult;
+    Button btnAdd, btnSub, btnMul, btnDiv;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        editText = findViewById(R.id.editText2);
-        resultText = findViewById(R.id.resultText);
+        etNum1 = findViewById(R.id.etNum1);
+        etNum2 = findViewById(R.id.etNum2);
+        tvResult = findViewById(R.id.tvResult);
 
-        add = findViewById(R.id.add);
-        sub = findViewById(R.id.sub);
-        mul = findViewById(R.id.mul);
-        div = findViewById(R.id.div);
+        btnAdd = findViewById(R.id.btnAdd);
+        btnSub = findViewById(R.id.btnSub);
+        btnMul = findViewById(R.id.btnMul);
+        btnDiv = findViewById(R.id.btnDiv);
 
-        equal = findViewById(R.id.submit);
-        clear = findViewById(R.id.clear_text);
-        dot = findViewById(R.id.dot);
-
-        nums[0] = findViewById(R.id.num0);
-        nums[1] = findViewById(R.id.num1);
-        nums[2] = findViewById(R.id.num2);
-        nums[3] = findViewById(R.id.num3);
-        nums[4] = findViewById(R.id.num4);
-        nums[5] = findViewById(R.id.num5);
-        nums[6] = findViewById(R.id.num6);
-        nums[7] = findViewById(R.id.num7);
-        nums[8] = findViewById(R.id.num8);
-        nums[9] = findViewById(R.id.num9);
-
-        for (int i = 0; i < 10; i++) {
-            int n = i;
-            nums[i].setOnClickListener(v ->
-                    editText.append(String.valueOf(n)));
-        }
-
-        dot.setOnClickListener(v -> {
-            String text = editText.getText().toString();
-
-            String[] parts = text.split("[+\\-*/]");
-            String last = parts[parts.length - 1];
-
-            if (!last.contains(".")) {
-                editText.append(".");
-            }
-        });
-
-        add.setOnClickListener(v -> addOperator("+"));
-        sub.setOnClickListener(v -> addOperator("-"));
-        mul.setOnClickListener(v -> addOperator("*"));
-        div.setOnClickListener(v -> addOperator("/"));
-
-        clear.setOnClickListener(v -> {
-            editText.setText("");
-            resultText.setText("Result");
-        });
-
-        equal.setOnClickListener(v -> calculate());
+        btnAdd.setOnClickListener(v -> calculate("+"));
+        btnSub.setOnClickListener(v -> calculate("-"));
+        btnMul.setOnClickListener(v -> calculate("*"));
+        btnDiv.setOnClickListener(v -> calculate("/"));
     }
 
-    private void addOperator(String op) {
+    private void calculate(String op) {
+        String n1 = etNum1.getText().toString();
+        String n2 = etNum2.getText().toString();
 
-        String text = editText.getText().toString();
-
-        if (text.isEmpty()) {
+        if (n1.isEmpty() || n2.isEmpty()) {
+            tvResult.setText("Please enter numbers");
             return;
         }
 
-        char last = text.charAt(text.length() - 1);
+        double a = Double.parseDouble(n1);
+        double b = Double.parseDouble(n2);
+        double res = 0;
 
-        if (last != '+' && last != '-' &&
-                last != '*' && last != '/') {
-
-            editText.append(op);
+        switch (op) {
+            case "+": res = a + b; break;
+            case "-": res = a - b; break;
+            case "*": res = a * b; break;
+            case "/":
+                if (b != 0) res = a / b;
+                else { tvResult.setText("Cannot divide by 0"); return; }
+                break;
         }
+        tvResult.setText(n1 + " " + op + " " + n2 + " = " + res);
     }
 
-    private void calculate() {
-
-        String exp = editText.getText().toString();
-
-        try {
-
-            double result = 0;
-
-            if (exp.contains("+")) {
-
-                String[] n = exp.split("\\+");
-
-                result = Double.parseDouble(n[0]) +
-                        Double.parseDouble(n[1]);
-
-            } else if (exp.contains("-")) {
-
-                String[] n = exp.split("-");
-
-                result = Double.parseDouble(n[0]) -
-                        Double.parseDouble(n[1]);
-
-            } else if (exp.contains("*")) {
-
-                String[] n = exp.split("\\*");
-
-                result = Double.parseDouble(n[0]) *
-                        Double.parseDouble(n[1]);
-
-            } else if (exp.contains("/")) {
-
-                String[] n = exp.split("/");
-
-                double a = Double.parseDouble(n[0]);
-                double b = Double.parseDouble(n[1]);
-
-                if (b == 0) {
-                    Toast.makeText(this,
-                            "Cannot divide by zero",
-                            Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                result = a / b;
-            }
-
-            if (result == (int) result) {
-                resultText.setText("Result: " + (int) result);
-            } else {
-                resultText.setText("Result: " + result);
-            }
-
-        } catch (Exception e) {
-
-            Toast.makeText(this,
-                    "Invalid Expression",
-                    Toast.LENGTH_SHORT).show();
-        }
-    }
 }
+```
+### activity_main.xml
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<!--<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--    xmlns:app="http://schemas.android.com/apk/res-auto"-->
+<!--    xmlns:tools="http://schemas.android.com/tools"-->
+<!--    android:id="@+id/main"-->
+<!--    android:layout_width="match_parent"-->
+<!--    android:layout_height="match_parent"-->
+<!--    tools:context=".MainActivity"/>-->
+<!--    <?xml version="1.0" encoding="utf-8"?>-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:background="#F4E3FF"
+android:gravity="center"
+android:orientation="vertical"
+android:padding="16dp">
+
+<!-- Title -->
+<TextView
+    android:id="@+id/tvTitle"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="20dp"
+    android:text="Calculator"
+    android:textSize="24sp"
+    android:textStyle="bold" />
+
+<!-- First Number -->
+<EditText
+    android:id="@+id/etNum1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:hint="Enter first number"
+    android:inputType="numberDecimal" />
+
+<!-- Second Number -->
+<EditText
+    android:id="@+id/etNum2"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:hint="Enter second number"
+    android:inputType="numberDecimal" />
+
+<!-- Result -->
+<TextView
+    android:id="@+id/tvResult"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="20dp"
+    android:background="#FFFEFE"
+    android:gravity="center"
+    android:padding="10dp"
+    android:text="Result"
+    android:textSize="18sp" />
+
+<!-- Buttons -->
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="20dp"
+    android:gravity="center"
+    android:orientation="horizontal">
+
+    <Button
+        android:id="@+id/btnAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:backgroundTint="#050505"
+        android:text="+" />
+
+    <Button
+        android:id="@+id/btnMul"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:backgroundTint="#1E756E"
+        android:text="x" />
+
+    <Button
+        android:id="@+id/btnSub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:backgroundTint="#FF0000"
+        android:text="-"
+        android:textSize="20sp" />
+
+    <Button
+        android:id="@+id/btnDiv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:backgroundTint="#006DFF"
+        android:text="/" />
+</LinearLayout>
+</LinearLayout>
+```
+
+## OUTPUT
+
+<img width="954" height="565" alt="Screenshot 2026-11-24 083909" src="https://github.com/user-attachments/assets/f970543b-7c04-4d76-99a2-fa49f2f3e87a" />
+
+<img width="959" height="526" alt="Screenshot 2026-11-24 083950" src="https://github.com/user-attachments/assets/2eb40956-0392-4d61-baca-80607cd78be6" />
+
+<img width="959" height="523" alt="Screenshot 2026-11-24 084023" src="https://github.com/user-attachments/assets/174df8cb-66b7-4abb-8a4a-0c4c6637d2dc" />
+
+## RESULT
+Thus a Simple Android Application to create your own simple calculator using Android Studio is developed and executed successfully.
+
+
